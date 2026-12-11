@@ -29,9 +29,10 @@ La página del ranking se genera a partir de `results/`, sin instalar nada:
 sh build.sh
 ```
 
-Para publicarla en Cloudflare Pages, conecta este repositorio con comando de
-build `sh build.sh` y directorio de salida `site`. Cada resultado nuevo que
-llegue a `main` actualiza la página.
+Está publicada en GitHub Pages:
+<https://alejandrorodriguezalvarez884-dot.github.io/model-golf/>. Cada
+resultado nuevo que llega a `main` la actualiza
+([pages.yml](.github/workflows/pages.yml)).
 
 ## Cómo enviar un modelo
 
