@@ -23,11 +23,15 @@ sencillo lo acierta casi cualquier modelo; lo difícil son los cambios de
 opinión al final de la frase y las comandas escritas por personas, donde el
 mejor baseline se queda en el 47 %.
 
-La página del ranking se genera a partir de `results/`:
+La página del ranking se genera a partir de `results/`, sin instalar nada:
 
 ```bash
-uv run python -m modelgolf.leaderboard --out site
+sh build.sh
 ```
+
+Para publicarla en Cloudflare Pages, conecta este repositorio con comando de
+build `sh build.sh` y directorio de salida `site`. Cada resultado nuevo que
+llegue a `main` actualiza la página.
 
 ## Cómo enviar un modelo
 
