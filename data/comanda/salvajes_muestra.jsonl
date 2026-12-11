@@ -1,0 +1,50 @@
+{"id": "muestra-0000", "text": "échame una caña anda", "target": "1 cana", "tags": ["salvaje"]}
+{"id": "muestra-0001", "text": "una cocacola sin hielo, bueno sí, con hielo", "target": "1 cola", "tags": ["salvaje"]}
+{"id": "muestra-0002", "text": "la ración de bravas que te he pedido, una de bravas, que sea media", "target": "1 bravas+media", "tags": ["salvaje"]}
+{"id": "muestra-0003", "text": "una caña. no, dos. no, tres. venga, tres", "target": "3 cana", "tags": ["salvaje"]}
+{"id": "muestra-0004", "text": "hola guapa, ¿nos pones tres claras con casera y unas aceitunas?", "target": "1 aceitunas|3 clara+con_casera", "tags": ["salvaje"]}
+{"id": "muestra-0005", "text": "la cuenta no, todavía no. otra de calamares", "target": "1 calamares", "tags": ["salvaje"]}
+{"id": "muestra-0006", "text": "ponme un pincho de tortilla. ¿lleva cebolla? pues sin cebolla no, con cebolla está bien", "target": "1 pincho_tortilla", "tags": ["salvaje"]}
+{"id": "muestra-0007", "text": "agua fría, grande, una", "target": "1 agua+fria+grande", "tags": ["salvaje"]}
+{"id": "muestra-0008", "text": "ponme un café con hielo, espera, mejor un cortado con hielo", "target": "1 cortado+con_hielo", "tags": ["salvaje"]}
+{"id": "muestra-0009", "text": "primero dos cañas, y cuando nos sentemos ya te pedimos de comer", "target": "2 cana", "tags": ["salvaje"]}
+{"id": "muestra-0010", "text": "una fanta. de naranja. y otra de limón", "target": "1 limon|1 naranja", "tags": ["salvaje"]}
+{"id": "muestra-0011", "text": "un pacharán con hielo y un chupito de hierbas sin hielo ni nada", "target": "1 orujo_hierbas|1 pacharan+con_hielo", "tags": ["salvaje"]}
+{"id": "muestra-0012", "text": "medias raciones de jamón y de queso", "target": "1 jamon+media|1 queso+media", "tags": ["salvaje"]}
+{"id": "muestra-0013", "text": "dos bocatas de calamares y uno de jamón para llevar los tres", "target": "2 bocata_calamares+para_llevar|1 bocata_jamon+para_llevar", "tags": ["salvaje"]}
+{"id": "muestra-0014", "text": "mira, cancela las cañas que pedí, las tres cañas, y pon tres claras", "target": "3 clara", "tags": ["salvaje"]}
+{"id": "muestra-0015", "text": "un cafe solo, largo no, normal, y con sacarina", "target": "1 cafe_solo+sacarina", "tags": ["salvaje"]}
+{"id": "muestra-0016", "text": "un colacao templadito con leche de avena para la cría", "target": "1 colacao+leche_avena+templado", "tags": ["salvaje"]}
+{"id": "muestra-0017", "text": "tú, dos birras y unas olivas", "target": "1 aceitunas|2 cana", "tags": ["salvaje"]}
+{"id": "muestra-0018", "text": "caña para mí, clara para ella, mosto para el abuelo", "target": "1 cana|1 clara|1 mosto", "tags": ["salvaje"]}
+{"id": "muestra-0019", "text": "cuatro cafés solos, todos descafeinados menos uno", "target": "1 cafe_solo|3 cafe_solo+descafeinado", "tags": ["salvaje"]}
+{"id": "muestra-0020", "text": "ponme otra, anda. una caña, digo", "target": "1 cana", "tags": ["salvaje"]}
+{"id": "muestra-0021", "text": "he pedido una de calamares y una de chopitos, ¿no? pues los chopitos fuera", "target": "1 calamares", "tags": ["salvaje"]}
+{"id": "muestra-0022", "text": "ponme un agua. sin gas no, con gas", "target": "1 agua_gas", "tags": ["salvaje"]}
+{"id": "muestra-0023", "text": "nestea no, aquarius", "target": "1 isotonica", "tags": ["salvaje"]}
+{"id": "muestra-0024", "text": "un americano con hielo aparte", "target": "1 americano+con_hielo", "tags": ["salvaje"]}
+{"id": "muestra-0025", "text": "para desayunar: tostada con tomate, zumo de naranja y café con leche", "target": "1 cafe_leche|1 tostada_tomate|1 zumo_naranja", "tags": ["salvaje"]}
+{"id": "muestra-0026", "text": "un croissant a la plancha y una napolitana, la napolitana para llevar", "target": "1 croissant+plancha|1 napolitana+para_llevar", "tags": ["salvaje"]}
+{"id": "muestra-0027", "text": "medio de calamares y medio de lomo, bocadillos, digo", "target": "1 bocata_calamares+media|1 bocata_lomo+media", "tags": ["salvaje"]}
+{"id": "muestra-0028", "text": "un pinchito de tortilla y una cañita, lo típico", "target": "1 cana|1 pincho_tortilla", "tags": ["salvaje"]}
+{"id": "muestra-0029", "text": "champis al ajillo, una ración", "target": "1 champinones", "tags": ["salvaje"]}
+{"id": "muestra-0030", "text": "aceitunas y patatas fritas de bolsa para acompañar", "target": "1 aceitunas|1 patatas_fritas", "tags": ["salvaje"]}
+{"id": "muestra-0031", "text": "un licor de hierbas con hielo para bajar la comida", "target": "1 orujo_hierbas+con_hielo", "tags": ["salvaje"]}
+{"id": "muestra-0032", "text": "una copa de rosado y una botella de tinto de la casa", "target": "1 rosado|1 tinto+botella", "tags": ["salvaje"]}
+{"id": "muestra-0033", "text": "un quinto 0,0 y un tercio normal", "target": "1 quinto+sin_alcohol|1 tercio", "tags": ["salvaje"]}
+{"id": "muestra-0034", "text": "mi mujer dice que un tinto de verano y yo digo que una caña, así que una cosa de cada", "target": "1 cana|1 tinto_verano", "tags": ["salvaje"]}
+{"id": "muestra-0035", "text": "¿la tortilla es con cebolla? ah genial, dos pinchos", "target": "2 pincho_tortilla", "tags": ["salvaje"]}
+{"id": "muestra-0036", "text": "no me pongas hielo en la cocacola", "target": "1 cola+sin_hielo", "tags": ["salvaje"]}
+{"id": "muestra-0037", "text": "pedido mesa 3 -> 2 tercios, 1 tinto verano limon, 1 racion jamon", "target": "1 jamon|2 tercio|1 tinto_verano+con_limon", "tags": ["salvaje"]}
+{"id": "muestra-0038", "text": "do cañas y una de brava", "target": "1 bravas|2 cana", "tags": ["salvaje"]}
+{"id": "muestra-0039", "text": "he dicho dos, no tres: dos cañas", "target": "2 cana", "tags": ["salvaje"]}
+{"id": "muestra-0040", "text": "lo mismo que él, un cortado. y él repite: otro cortado", "target": "2 cortado", "tags": ["salvaje"]}
+{"id": "muestra-0041", "text": "agua con gas con limón y un agua normal", "target": "1 agua|1 agua_gas+con_limon", "tags": ["salvaje"]}
+{"id": "muestra-0042", "text": "un café solo. miento, con leche", "target": "1 cafe_leche", "tags": ["salvaje"]}
+{"id": "muestra-0043", "text": "una hamburguesa, y échale queso", "target": "1 hamburguesa+con_queso", "tags": ["salvaje"]}
+{"id": "muestra-0044", "text": "un refresco de cola light y uno de naranja normal", "target": "1 cola+zero|1 naranja", "tags": ["salvaje"]}
+{"id": "muestra-0045", "text": "dos cañitas bien tiradas", "target": "2 cana", "tags": ["salvaje"]}
+{"id": "muestra-0046", "text": "unas patatas ali oli y unas bravas poco picantes no, sin picante directamente", "target": "1 bravas+sin_picante|1 patatas_alioli", "tags": ["salvaje"]}
+{"id": "muestra-0047", "text": "y de postre nada, cafés: uno con leche y un americano", "target": "1 americano|1 cafe_leche", "tags": ["salvaje"]}
+{"id": "muestra-0048", "text": "ron con cocacola, dos; whisky con cocacola, uno", "target": "2 ron_cola|1 whisky_cola", "tags": ["salvaje"]}
+{"id": "muestra-0049", "text": "no nos pongas nada todavía, que estamos esperando a gente", "target": "", "tags": ["salvaje"]}

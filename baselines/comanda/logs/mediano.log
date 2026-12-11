@@ -1,0 +1,13 @@
+399984 comandas de entrenamiento en 31 s
+mediano: 134080 parámetros, mps
+{"paso": 3000, "perdida": 0.9561, "acierto_dev": 0.071, "minutos": 5.3}
+{"paso": 6000, "perdida": 0.237, "acierto_dev": 0.229, "minutos": 10.8}
+{"paso": 9000, "perdida": 0.1493, "acierto_dev": 0.31, "minutos": 16.1}
+{"paso": 12000, "perdida": 0.1181, "acierto_dev": 0.371, "minutos": 20.5}
+{"paso": 15000, "perdida": 0.0944, "acierto_dev": 0.48, "minutos": 25.4}
+{"paso": 18000, "perdida": 0.0709, "acierto_dev": 0.519, "minutos": 30.1}
+{"paso": 21000, "perdida": 0.0572, "acierto_dev": 0.566, "minutos": 34.9}
+{"paso": 24000, "perdida": 0.0521, "acierto_dev": 0.6, "minutos": 39.6}
+{"paso": 27000, "perdida": 0.0453, "acierto_dev": 0.622, "minutos": 44.3}
+{"paso": 30000, "perdida": 0.0437, "acierto_dev": 0.622, "minutos": 49.0}
+mejor acierto en dev: 0.6220 -> baselines/comanda/pesos/mediano.pt

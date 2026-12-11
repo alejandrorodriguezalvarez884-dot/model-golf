@@ -1,0 +1,8 @@
+399984 comandas de entrenamiento en 26 s
+mediano: 134080 parámetros, mps
+{"paso": 3000, "perdida": 0.9563, "acierto_dev": 0.039, "minutos": 5.9}
+{"paso": 6000, "perdida": 0.3246, "acierto_dev": 0.102, "minutos": 12.2}
+{"paso": 9000, "perdida": 0.189, "acierto_dev": 0.252, "minutos": 18.5}
+{"paso": 12000, "perdida": 0.1271, "acierto_dev": 0.354, "minutos": 25.0}
+{"paso": 15000, "perdida": 0.0976, "acierto_dev": 0.39, "minutos": 31.9}
+{"paso": 18000, "perdida": 0.0793, "acierto_dev": 0.432, "minutos": 37.8}

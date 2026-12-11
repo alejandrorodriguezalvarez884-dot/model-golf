@@ -1,0 +1,13 @@
+399984 comandas de entrenamiento en 25 s
+grande: 828544 parámetros, mps
+{"paso": 3000, "perdida": 0.7344, "acierto_dev": 0.234, "minutos": 5.4}
+{"paso": 6000, "perdida": 0.0862, "acierto_dev": 0.539, "minutos": 10.7}
+{"paso": 9000, "perdida": 0.0359, "acierto_dev": 0.711, "minutos": 15.9}
+{"paso": 12000, "perdida": 0.0181, "acierto_dev": 0.77, "minutos": 21.1}
+{"paso": 15000, "perdida": 0.0138, "acierto_dev": 0.798, "minutos": 26.4}
+{"paso": 18000, "perdida": 0.0086, "acierto_dev": 0.836, "minutos": 31.5}
+{"paso": 21000, "perdida": 0.0073, "acierto_dev": 0.855, "minutos": 36.7}
+{"paso": 24000, "perdida": 0.0048, "acierto_dev": 0.872, "minutos": 41.9}
+{"paso": 27000, "perdida": 0.005, "acierto_dev": 0.881, "minutos": 47.0}
+{"paso": 30000, "perdida": 0.0034, "acierto_dev": 0.879, "minutos": 52.2}
+mejor acierto en dev: 0.8810 -> baselines/comanda/pesos/grande.pt

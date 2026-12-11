@@ -1,0 +1,13 @@
+399984 comandas de entrenamiento en 25 s
+pequeno: 23560 parámetros, mps
+{"paso": 3000, "perdida": 1.4643, "acierto_dev": 0.007, "minutos": 1.6}
+{"paso": 6000, "perdida": 0.6131, "acierto_dev": 0.012, "minutos": 3.1}
+{"paso": 9000, "perdida": 0.5138, "acierto_dev": 0.026, "minutos": 4.5}
+{"paso": 12000, "perdida": 0.4482, "acierto_dev": 0.031, "minutos": 6.0}
+{"paso": 15000, "perdida": 0.4152, "acierto_dev": 0.046, "minutos": 7.4}
+{"paso": 18000, "perdida": 0.3749, "acierto_dev": 0.054, "minutos": 8.9}
+{"paso": 21000, "perdida": 0.3742, "acierto_dev": 0.052, "minutos": 10.3}
+{"paso": 24000, "perdida": 0.3421, "acierto_dev": 0.054, "minutos": 11.8}
+{"paso": 27000, "perdida": 0.3381, "acierto_dev": 0.06, "minutos": 13.2}
+{"paso": 30000, "perdida": 0.3346, "acierto_dev": 0.059, "minutos": 14.7}
+mejor acierto en dev: 0.0600 -> baselines/comanda/pesos/pequeno.pt

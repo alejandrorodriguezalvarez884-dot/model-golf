@@ -1,0 +1,8 @@
+{
+  "nombre": "baseline-mediano",
+  "autor": "model-golf",
+  "hoyo": "comanda",
+  "categoria": "trained",
+  "track": "open",
+  "descripcion": "Transformer a nivel de byte, d=64, 2+1 capas, 134080 parámetros, pesos int8. Entrenado solo con el generador."
+}

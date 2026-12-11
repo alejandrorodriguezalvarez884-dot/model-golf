@@ -1,0 +1,124 @@
+{
+  "envio": "baseline-grande",
+  "nombre": "baseline-grande",
+  "autor": "model-golf",
+  "descripcion": "Transformer a nivel de byte, d=128, 3+2 capas, 828544 parámetros, pesos int8. Entrenado solo con el generador.",
+  "categoria": "trained",
+  "track": "open",
+  "hoyo": "comanda",
+  "harness": 1,
+  "test": "test.jsonl",
+  "fecha": "2026-12-11",
+  "estado": "ok",
+  "pasa": true,
+  "umbral": 0.8,
+  "tope_bytes": 1048576,
+  "bytes": 856874,
+  "sha256": "35b080aa83bf14b563e4f89b8b5e1140c952dd1b8c75c513c3a00d1bdf3f6164",
+  "fuera_de_mcu": [
+    "Cast",
+    "ConstantOfShape",
+    "Cos",
+    "LayerNormalization",
+    "Range",
+    "Shape",
+    "Sin",
+    "Trilu"
+  ],
+  "aislamiento": "proceso",
+  "segundos": 98.965,
+  "segundos_peor_ejemplo": 0.265,
+  "pico_rss_bytes": 85475328,
+  "total": 2254,
+  "aciertos": 1924,
+  "acierto": 0.8536,
+  "invalidas": 0,
+  "por_parte": {
+    "salvaje": {
+      "n": 254,
+      "acierto": 0.4724
+    },
+    "sintetico": {
+      "n": 2000,
+      "acierto": 0.902
+    }
+  },
+  "por_fenomeno": {
+    "abreviaturas": {
+      "n": 253,
+      "acierto": 0.8933
+    },
+    "anadido_tardio": {
+      "n": 154,
+      "acierto": 0.8636
+    },
+    "cambio_al_vuelo": {
+      "n": 231,
+      "acierto": 0.8874
+    },
+    "cambio_tardio": {
+      "n": 140,
+      "acierto": 0.6643
+    },
+    "cancela_todo": {
+      "n": 29,
+      "acierto": 1.0
+    },
+    "cantidad_al_vuelo": {
+      "n": 343,
+      "acierto": 0.863
+    },
+    "cantidad_tardia": {
+      "n": 251,
+      "acierto": 0.6295
+    },
+    "charla": {
+      "n": 249,
+      "acierto": 0.9116
+    },
+    "cifras": {
+      "n": 497,
+      "acierto": 0.9095
+    },
+    "erratas": {
+      "n": 472,
+      "acierto": 0.8941
+    },
+    "mod_tardio": {
+      "n": 94,
+      "acierto": 0.8511
+    },
+    "ninguno": {
+      "n": 155,
+      "acierto": 1.0
+    },
+    "otra_mas": {
+      "n": 54,
+      "acierto": 0.537
+    },
+    "reinicia": {
+      "n": 69,
+      "acierto": 0.971
+    },
+    "reparto": {
+      "n": 173,
+      "acierto": 0.8092
+    },
+    "retirada_al_vuelo": {
+      "n": 129,
+      "acierto": 0.8992
+    },
+    "retirada_tardia": {
+      "n": 203,
+      "acierto": 0.7586
+    },
+    "sin_puntuacion": {
+      "n": 513,
+      "acierto": 0.8986
+    },
+    "sin_tildes": {
+      "n": 617,
+      "acierto": 0.9076
+    }
+  }
+}

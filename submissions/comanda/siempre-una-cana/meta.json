@@ -1,0 +1,8 @@
+{
+  "nombre": "siempre-una-caña",
+  "autor": "model-golf",
+  "hoyo": "comanda",
+  "categoria": "hand-coded",
+  "track": "open",
+  "descripcion": "Ignora la comanda y contesta siempre «1 cana». Ejemplo mínimo de envío."
+}

@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.DS_Store
+
+# El test oculto y la semilla secreta nunca entran en el repo.
+private/
+*.secret
+data/*/train.jsonl
+data/*/dev.jsonl
+baselines/*/pesos/
+
+# Página generada con modelgolf.leaderboard.
+site/

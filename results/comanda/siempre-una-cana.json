@@ -1,0 +1,118 @@
+{
+  "envio": "siempre-una-cana",
+  "nombre": "siempre-una-caña",
+  "autor": "model-golf",
+  "descripcion": "Ignora la comanda y contesta siempre «1 cana». Ejemplo mínimo de envío.",
+  "categoria": "hand-coded",
+  "track": "open",
+  "hoyo": "comanda",
+  "harness": 1,
+  "test": "test.jsonl",
+  "fecha": "2026-12-11",
+  "estado": "ok",
+  "pasa": false,
+  "umbral": 0.8,
+  "tope_bytes": 1048576,
+  "bytes": 455,
+  "sha256": "2cdf5c2964ba27e111e404d00ccd775f4063afd3813352a77e751e421c6156f9",
+  "fuera_de_mcu": [
+    "OneHot",
+    "Shape"
+  ],
+  "aislamiento": "proceso",
+  "segundos": 0.072,
+  "segundos_peor_ejemplo": 0.001,
+  "pico_rss_bytes": 64929792,
+  "total": 2254,
+  "aciertos": 7,
+  "acierto": 0.0031,
+  "invalidas": 0,
+  "por_parte": {
+    "salvaje": {
+      "n": 254,
+      "acierto": 0.0236
+    },
+    "sintetico": {
+      "n": 2000,
+      "acierto": 0.0005
+    }
+  },
+  "por_fenomeno": {
+    "abreviaturas": {
+      "n": 253,
+      "acierto": 0.0
+    },
+    "anadido_tardio": {
+      "n": 154,
+      "acierto": 0.0
+    },
+    "cambio_al_vuelo": {
+      "n": 231,
+      "acierto": 0.0
+    },
+    "cambio_tardio": {
+      "n": 140,
+      "acierto": 0.0
+    },
+    "cancela_todo": {
+      "n": 29,
+      "acierto": 0.0
+    },
+    "cantidad_al_vuelo": {
+      "n": 343,
+      "acierto": 0.0
+    },
+    "cantidad_tardia": {
+      "n": 251,
+      "acierto": 0.0
+    },
+    "charla": {
+      "n": 249,
+      "acierto": 0.0
+    },
+    "cifras": {
+      "n": 497,
+      "acierto": 0.0
+    },
+    "erratas": {
+      "n": 472,
+      "acierto": 0.0
+    },
+    "mod_tardio": {
+      "n": 94,
+      "acierto": 0.0
+    },
+    "ninguno": {
+      "n": 155,
+      "acierto": 0.0065
+    },
+    "otra_mas": {
+      "n": 54,
+      "acierto": 0.0
+    },
+    "reinicia": {
+      "n": 69,
+      "acierto": 0.0
+    },
+    "reparto": {
+      "n": 173,
+      "acierto": 0.0
+    },
+    "retirada_al_vuelo": {
+      "n": 129,
+      "acierto": 0.0
+    },
+    "retirada_tardia": {
+      "n": 203,
+      "acierto": 0.0
+    },
+    "sin_puntuacion": {
+      "n": 513,
+      "acierto": 0.0
+    },
+    "sin_tildes": {
+      "n": 617,
+      "acierto": 0.0
+    }
+  }
+}

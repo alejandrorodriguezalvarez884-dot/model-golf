@@ -1,0 +1,8 @@
+{
+  "nombre": "baseline-grande",
+  "autor": "model-golf",
+  "hoyo": "comanda",
+  "categoria": "trained",
+  "track": "open",
+  "descripcion": "Transformer a nivel de byte, d=128, 3+2 capas, 828544 parámetros, pesos int8. Entrenado solo con el generador."
+}
