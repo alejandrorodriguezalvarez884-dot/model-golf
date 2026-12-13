@@ -1,0 +1,8 @@
+{
+  "nombre": "comandero-4bit",
+  "autor": "alejandrorodriguezalvarez884-dot",
+  "hoyo": "comanda",
+  "categoria": "trained",
+  "track": "open",
+  "descripcion": "Transformer a nivel de byte, d=96, una capa de codificador aplicada 4 veces y una de decodificador aplicada 3 (236.945 parámetros), pesos de 4 bits afinados con cuantización simulada. Entrenado solo con el generador público."
+}

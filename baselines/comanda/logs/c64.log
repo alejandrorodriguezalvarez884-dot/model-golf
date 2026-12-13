@@ -1,0 +1,18 @@
+2999888 comandas de entrenamiento en 4066 s
+c64: 117120 parámetros, mps
+{"paso": 3000, "perdida": 0.7656, "acierto_dev": 0.138, "minutos": 125.0}
+{"paso": 6000, "perdida": 0.1836, "acierto_dev": 0.309, "minutos": 133.4}
+{"paso": 9000, "perdida": 0.0868, "acierto_dev": 0.449, "minutos": 157.1}
+{"paso": 12000, "perdida": 0.0747, "acierto_dev": 0.56, "minutos": 165.9}
+{"paso": 15000, "perdida": 0.0489, "acierto_dev": 0.629, "minutos": 184.9}
+{"paso": 18000, "perdida": 0.0321, "acierto_dev": 0.682, "minutos": 291.5}
+{"paso": 21000, "perdida": 0.0252, "acierto_dev": 0.742, "minutos": 420.8}
+{"paso": 24000, "perdida": 0.0263, "acierto_dev": 0.747, "minutos": 509.7}
+{"paso": 27000, "perdida": 0.025, "acierto_dev": 0.777, "minutos": 637.2}
+{"paso": 30000, "perdida": 0.0199, "acierto_dev": 0.796, "minutos": 663.0}
+{"paso": 33000, "perdida": 0.0126, "acierto_dev": 0.811, "minutos": 667.7}
+{"paso": 36000, "perdida": 0.0137, "acierto_dev": 0.816, "minutos": 672.5}
+{"paso": 39000, "perdida": 0.0125, "acierto_dev": 0.828, "minutos": 677.2}
+{"paso": 42000, "perdida": 0.0103, "acierto_dev": 0.832, "minutos": 681.9}
+{"paso": 45000, "perdida": 0.0125, "acierto_dev": 0.828, "minutos": 686.6}
+mejor acierto en dev: 0.8320 -> pesos/c64.pt

@@ -64,9 +64,16 @@ class Capa(nn.Module):
 
 class Comandero(nn.Module):
     def __init__(self, d: int = 64, cabezas: int = 4, capas_enc: int = 2, capas_dec: int = 1,
-                 ffn: int = 128) -> None:
+                 ffn: int = 128, comparte: bool = False) -> None:
         super().__init__()
-        self.config = dict(d=d, cabezas=cabezas, capas_enc=capas_enc, capas_dec=capas_dec, ffn=ffn)
+        self.config = dict(d=d, cabezas=cabezas, capas_enc=capas_enc, capas_dec=capas_dec, ffn=ffn,
+                           comparte=comparte)
+        # Con comparte=True hay una sola capa de codificador y una de decodificador
+        # que se aplican varias veces: la profundidad cuesta tiempo, no bytes.
+        self.pasadas_enc = capas_enc if comparte else 1
+        self.pasadas_dec = capas_dec if comparte else 1
+        if comparte:
+            capas_enc = capas_dec = 1
         self.d = d
         self.emb = nn.Embedding(256, d)
         nn.init.normal_(self.emb.weight, std=d ** -0.5)
@@ -82,16 +89,18 @@ class Comandero(nn.Module):
         """relleno: [B, S] booleano, True donde hay relleno."""
         mascara = None if relleno is None else relleno[:, None, None, :].float() * -1e9
         x = self._entra(src)
-        for capa in self.enc:
-            x = capa(x, mascara)
+        for _ in range(self.pasadas_enc):
+            for capa in self.enc:
+                x = capa(x, mascara)
         return self.n_enc(x), mascara
 
     def decodifica(self, prefix, mem, mascara_mem=None):
         t = prefix.shape[1]
         causal = torch.triu(torch.ones(t, t, device=prefix.device), diagonal=1) * -1e9
         x = self._entra(prefix)
-        for capa in self.dec:
-            x = capa(x, causal, mem, mascara_mem)
+        for _ in range(self.pasadas_dec):
+            for capa in self.dec:
+                x = capa(x, causal, mem, mascara_mem)
         return self.n_dec(x)
 
     def forward(self, src, prefix, relleno=None):
@@ -118,6 +127,44 @@ class Comandero(nn.Module):
         for fila in prefix[:, 1:].tolist():
             salidas.append(bytes(fila[: fila.index(0)] if 0 in fila else fila))
         return salidas
+
+
+class Rejilla(nn.Module):
+    """Cuantización simulada: el peso se redondea a una rejilla de pocos bits con
+    escala aprendida, y el gradiente pasa como si no se hubiera redondeado."""
+
+    def __init__(self, w: torch.Tensor, bits: int) -> None:
+        super().__init__()
+        self.n = 2 ** (bits - 1) - 1
+        # Escala inicial: la que menos error de redondeo deja (si los pesos ya
+        # están en una rejilla, la recupera tal cual).
+        w = w.detach()
+        tope = float(w.abs().max()) or 1.0
+        candidatas = [tope / self.n * f for f in torch.linspace(0.2, 1.0, 81).tolist()]
+        errores = [float(((torch.clamp((w / e).round(), -self.n, self.n) * e - w) ** 2).sum())
+                   for e in candidatas]
+        self.log_escala = nn.Parameter(torch.tensor(math.log(candidatas[errores.index(min(errores))])))
+
+    def forward(self, w):
+        escala = self.log_escala.exp()
+        x = torch.clamp(w / escala, -self.n, self.n)
+        return (x + (x.round() - x).detach()) * escala
+
+
+def matrices(modelo: "Comandero"):
+    """Los módulos cuyas matrices de pesos se cuantizan."""
+    return [m for m in modelo.modules() if isinstance(m, (nn.Linear, nn.Embedding))]
+
+
+def pon_rejilla(modelo: "Comandero", bits: int) -> None:
+    for m in matrices(modelo):
+        nn.utils.parametrize.register_parametrization(m, "weight", Rejilla(m.weight, bits))
+
+
+def fija_rejilla(modelo: "Comandero") -> None:
+    """Deja los pesos ya redondeados como pesos normales."""
+    for m in matrices(modelo):
+        nn.utils.parametrize.remove_parametrizations(m, "weight", leave_parametrized=True)
 
 
 class ParaExportar(nn.Module):

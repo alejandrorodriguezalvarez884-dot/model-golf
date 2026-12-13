@@ -20,7 +20,7 @@ import torch
 import torch.nn.functional as F
 
 sys.path.insert(0, str(Path(__file__).parent))
-from modelo import Comandero  # noqa: E402
+from modelo import Comandero, pon_rejilla  # noqa: E402
 
 from modelgolf.holes.comanda.canon import acierta  # noqa: E402
 from modelgolf.holes.comanda.datos import SEMILLA_DEV, SEMILLA_TRAIN, genera_conjunto  # noqa: E402
@@ -61,6 +61,18 @@ def acierto_exacto(modelo, filas, src, device, tam=250) -> float:
     return ok / len(filas)
 
 
+def guarda(modelo, bits, datos, destino) -> None:
+    """Guarda siempre un Comandero normal; si se afinó con rejilla, con los pesos ya redondeados."""
+    estado = {}
+    for clave, valor in modelo.state_dict().items():
+        if ".parametrizations.weight.original" in clave:
+            modulo = modelo.get_submodule(clave.split(".parametrizations.")[0])
+            estado[clave.replace(".parametrizations.weight.original", ".weight")] = modulo.weight.detach().cpu()
+        elif ".parametrizations." not in clave:
+            estado[clave] = valor.detach().cpu()
+    torch.save({"config": modelo.config, "estado": estado, "bits": bits, **datos}, destino)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--nombre", required=True)
@@ -69,6 +81,10 @@ def main() -> None:
     ap.add_argument("--capas-enc", type=int, default=2)
     ap.add_argument("--capas-dec", type=int, default=1)
     ap.add_argument("--ffn", type=int, default=128)
+    ap.add_argument("--comparte", action="store_true", help="una capa aplicada varias veces")
+    ap.add_argument("--desde", help="punto de partida en pesos/<nombre>.pt (usa su arquitectura)")
+    ap.add_argument("--bits", type=int, default=0, help="afina con pesos de tan pocos bits (4 u 8)")
+    ap.add_argument("--calentamiento", type=int, default=1000)
     ap.add_argument("--pasos", type=int, default=20000)
     ap.add_argument("--lote", type=int, default=128)
     ap.add_argument("--lr", type=float, default=2e-3)
@@ -82,37 +98,50 @@ def main() -> None:
     device = torch.device(args.device)
 
     t0 = time.time()
-    filas = genera_conjunto(SEMILLA_TRAIN, min(args.ejemplos, 100_000), "train")
-    extra = 0
-    while len(filas) < args.ejemplos:
-        extra += 1
-        filas += genera_conjunto(f"comanda-baseline-extra-{extra}", min(100_000, args.ejemplos - len(filas)), "x")
     dev = genera_conjunto(SEMILLA_DEV, 2000, "dev")
     textos_dev = {f["text"] for f in dev}
-    filas = [f for f in filas if f["text"] not in textos_dev]
-    src, tgt = tensores(filas)
+    # Por tandas, para no tener millones de filas en memoria a la vez.
+    trozos, total, tanda = [], 0, 0
+    while total < args.ejemplos:
+        semilla = SEMILLA_TRAIN if tanda == 0 else f"comanda-baseline-extra-{tanda}"
+        filas = genera_conjunto(semilla, min(100_000, args.ejemplos - total), "x")
+        total += len(filas)
+        tanda += 1
+        trozos.append(tensores([f for f in filas if f["text"] not in textos_dev]))
+    src = torch.cat([a for a, _ in trozos])
+    tgt = torch.cat([b for _, b in trozos])
+    del trozos, filas
     src_dev, _ = tensores(dev)
-    print(f"{len(filas)} comandas de entrenamiento en {time.time() - t0:.0f} s", flush=True)
+    print(f"{len(src)} comandas de entrenamiento en {time.time() - t0:.0f} s", flush=True)
 
-    modelo = Comandero(args.d, args.cabezas, args.capas_enc, args.capas_dec, args.ffn).to(device)
+    if args.desde:
+        punto = torch.load(AQUI / "pesos" / f"{args.desde}.pt", map_location="cpu")
+        modelo = Comandero(**punto["config"])
+        modelo.load_state_dict(punto["estado"])
+    else:
+        modelo = Comandero(args.d, args.cabezas, args.capas_enc, args.capas_dec, args.ffn,
+                           args.comparte)
+    if args.bits:
+        pon_rejilla(modelo, args.bits)
+    modelo = modelo.to(device)
     n = sum(p.numel() for p in modelo.parameters())
     print(f"{args.nombre}: {n} parámetros, {device}", flush=True)
 
     opt = torch.optim.AdamW(modelo.parameters(), lr=args.lr, weight_decay=0.01, betas=(0.9, 0.98))
-    calentamiento = 1000
+    calentamiento = args.calentamiento
     plan = torch.optim.lr_scheduler.LambdaLR(opt, lambda p: min(
         (p + 1) / calentamiento,
         0.5 * (1 + math.cos(math.pi * min(1.0, (p - calentamiento) / max(1, args.pasos - calentamiento))))))
 
     gen = torch.Generator().manual_seed(args.semilla)
     # Lotes de comandas de longitud parecida: menos relleno, pasos mucho más rápidos.
-    por_largo = torch.argsort((src != 0).sum(1) + torch.rand(len(filas), generator=gen))
+    por_largo = torch.argsort((src != 0).sum(1) + torch.rand(len(src), generator=gen))
     mejor, registro = -1.0, []
     destino = AQUI / "pesos" / f"{args.nombre}.pt"
     destino.parent.mkdir(exist_ok=True)
     t0, perdida_media = time.time(), 0.0
     for paso in range(1, args.pasos + 1):
-        inicio = int(torch.randint(0, len(filas) - args.lote, (1,), generator=gen))
+        inicio = int(torch.randint(0, len(src) - args.lote, (1,), generator=gen))
         idx = por_largo[inicio : inicio + args.lote]
         s, t, largo = lote(src, tgt, idx, device)
         logits = modelo(s, t[:, :-1], s == 0)
@@ -133,12 +162,11 @@ def main() -> None:
             perdida_media = 0.0
             if ac > mejor:
                 mejor = ac
-                torch.save({"config": modelo.config, "estado": modelo.state_dict(),
-                            "acierto_dev": ac, "paso": paso, "parametros": n}, destino)
+                guarda(modelo, args.bits, {"acierto_dev": ac, "paso": paso, "parametros": n}, destino)
     (destino.with_suffix(".json")).write_text(json.dumps(
         {"config": modelo.config, "parametros": n, "mejor_acierto_dev": mejor, "args": vars(args),
          "registro": registro}, indent=2))
-    print(f"mejor acierto en dev: {mejor:.4f} -> {destino}", flush=True)
+    print(f"mejor acierto en dev: {mejor:.4f} -> pesos/{destino.name}", flush=True)
 
 
 if __name__ == "__main__":

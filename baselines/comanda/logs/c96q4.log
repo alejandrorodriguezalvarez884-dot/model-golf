@@ -1,0 +1,15 @@
+1499946 comandas de entrenamiento en 92 s
+c96q4: 236945 parámetros, mps
+{"paso": 1000, "perdida": 0.0675, "acierto_dev": 0.634, "minutos": 2.0}
+{"paso": 2000, "perdida": 0.0201, "acierto_dev": 0.764, "minutos": 4.0}
+{"paso": 3000, "perdida": 0.0192, "acierto_dev": 0.805, "minutos": 6.0}
+{"paso": 4000, "perdida": 0.012, "acierto_dev": 0.826, "minutos": 8.0}
+{"paso": 5000, "perdida": 0.0075, "acierto_dev": 0.835, "minutos": 10.1}
+{"paso": 6000, "perdida": 0.0103, "acierto_dev": 0.856, "minutos": 12.2}
+{"paso": 7000, "perdida": 0.0088, "acierto_dev": 0.847, "minutos": 14.2}
+{"paso": 8000, "perdida": 0.0136, "acierto_dev": 0.846, "minutos": 16.2}
+{"paso": 9000, "perdida": 0.0077, "acierto_dev": 0.849, "minutos": 18.3}
+{"paso": 10000, "perdida": 0.0051, "acierto_dev": 0.853, "minutos": 20.4}
+{"paso": 11000, "perdida": 0.008, "acierto_dev": 0.867, "minutos": 22.5}
+{"paso": 12000, "perdida": 0.0076, "acierto_dev": 0.864, "minutos": 24.5}
+mejor acierto en dev: 0.8670 -> pesos/c96q4.pt

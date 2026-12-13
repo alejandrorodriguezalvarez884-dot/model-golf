@@ -13,15 +13,16 @@ menos bytes.
 
 | Modelo | Bytes | Acierto | Pasa |
 |---|---|---|---|
+| comandero-4bit | 136.852 | 85,6 % | sí |
 | baseline-grande | 856.874 | 85,4 % | sí |
 | baseline-mediano | 148.855 | 63,0 % | no |
 | baseline-pequeno | 36.356 | 3,6 % | no |
 | siempre-una-caña | 455 | 0,3 % | no |
 
-La marca que batir son los 856.874 bytes de `baseline-grande`. Un pedido
+La marca que batir son los 136.852 bytes de `comandero-4bit`. Un pedido
 sencillo lo acierta casi cualquier modelo; lo difícil son los cambios de
 opinión al final de la frase y las comandas escritas por personas, donde el
-mejor baseline se queda en el 47 %.
+mejor modelo se queda en el 54 %.
 
 La página del ranking se genera a partir de `results/`, sin instalar nada:
 
@@ -90,6 +91,26 @@ El mediano usa `--d 64 --cabezas 4 --capas-enc 2 --capas-dec 1 --ffn 128` y el
 pequeño `--d 24 --cabezas 2 --capas-enc 2 --capas-dec 1 --ffn 48`. La
 exportación cuantiza los pesos a int8, que cuesta alrededor de un punto de
 acierto y divide el tamaño casi por cuatro.
+
+`comandero-4bit` sale del mismo código con dos trucos más: una sola capa
+aplicada varias veces (`--comparte`), que da profundidad sin gastar bytes, y
+pesos de 4 bits afinados con cuantización simulada:
+
+```bash
+uv run python baselines/comanda/entrena.py --nombre c96 --d 96 --cabezas 4 --capas-enc 4 --capas-dec 3 --ffn 256 --comparte --pasos 45000 --lr 1.5e-3 --ejemplos 3000000
+```
+
+```bash
+uv run python baselines/comanda/entrena.py --nombre c96q4 --desde c96 --bits 4 --pasos 12000 --lr 5e-4 --calentamiento 300 --ejemplos 1500000
+```
+
+```bash
+uv run python baselines/comanda/entrena.py --nombre c96q4b --desde c96q4 --bits 4 --pasos 12000 --lr 2e-4 --calentamiento 300 --ejemplos 1500000 --semilla 1
+```
+
+```bash
+uv run python baselines/comanda/exporta.py --nombre c96q4b --envio comandero-4bit
+```
 
 ## Datos del hoyo 1
 

@@ -1,0 +1,124 @@
+{
+  "envio": "comandero-4bit",
+  "nombre": "comandero-4bit",
+  "autor": "alejandrorodriguezalvarez884-dot",
+  "descripcion": "Transformer a nivel de byte, d=96, una capa de codificador aplicada 4 veces y una de decodificador aplicada 3 (236.945 parámetros), pesos de 4 bits afinados con cuantización simulada. Entrenado solo con el generador público.",
+  "categoria": "trained",
+  "track": "open",
+  "hoyo": "comanda",
+  "harness": 1,
+  "test": "test.jsonl",
+  "fecha": "2026-12-13",
+  "estado": "ok",
+  "pasa": true,
+  "umbral": 0.8,
+  "tope_bytes": 1048576,
+  "bytes": 136852,
+  "sha256": "1d04ae0155d523ff11a8d326ec05fcc2fa6651224a74057b914b9a432c28c497",
+  "fuera_de_mcu": [
+    "Cast",
+    "ConstantOfShape",
+    "Cos",
+    "LayerNormalization",
+    "Range",
+    "Shape",
+    "Sin",
+    "Trilu"
+  ],
+  "aislamiento": "proceso",
+  "segundos": 132.305,
+  "segundos_peor_ejemplo": 0.334,
+  "pico_rss_bytes": 84869120,
+  "total": 2254,
+  "aciertos": 1930,
+  "acierto": 0.8563,
+  "invalidas": 0,
+  "por_parte": {
+    "salvaje": {
+      "n": 254,
+      "acierto": 0.5394
+    },
+    "sintetico": {
+      "n": 2000,
+      "acierto": 0.8965
+    }
+  },
+  "por_fenomeno": {
+    "abreviaturas": {
+      "n": 253,
+      "acierto": 0.8814
+    },
+    "anadido_tardio": {
+      "n": 154,
+      "acierto": 0.8247
+    },
+    "cambio_al_vuelo": {
+      "n": 231,
+      "acierto": 0.8658
+    },
+    "cambio_tardio": {
+      "n": 140,
+      "acierto": 0.65
+    },
+    "cancela_todo": {
+      "n": 29,
+      "acierto": 1.0
+    },
+    "cantidad_al_vuelo": {
+      "n": 343,
+      "acierto": 0.8513
+    },
+    "cantidad_tardia": {
+      "n": 251,
+      "acierto": 0.6255
+    },
+    "charla": {
+      "n": 249,
+      "acierto": 0.8795
+    },
+    "cifras": {
+      "n": 497,
+      "acierto": 0.8994
+    },
+    "erratas": {
+      "n": 472,
+      "acierto": 0.8877
+    },
+    "mod_tardio": {
+      "n": 94,
+      "acierto": 0.8723
+    },
+    "ninguno": {
+      "n": 155,
+      "acierto": 0.9935
+    },
+    "otra_mas": {
+      "n": 54,
+      "acierto": 0.6111
+    },
+    "reinicia": {
+      "n": 69,
+      "acierto": 0.9855
+    },
+    "reparto": {
+      "n": 173,
+      "acierto": 0.8439
+    },
+    "retirada_al_vuelo": {
+      "n": 129,
+      "acierto": 0.9147
+    },
+    "retirada_tardia": {
+      "n": 203,
+      "acierto": 0.665
+    },
+    "sin_puntuacion": {
+      "n": 513,
+      "acierto": 0.8908
+    },
+    "sin_tildes": {
+      "n": 617,
+      "acierto": 0.8801
+    }
+  }
+}

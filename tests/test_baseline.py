@@ -56,3 +56,22 @@ def test_la_generacion_por_lotes_no_depende_del_relleno(modelo):
     a = modelo.genera(src, src == 0, max_salida=12)
     b = modelo.genera(relleno, relleno == 0, max_salida=12)
     assert a == b
+
+
+def test_capas_compartidas_y_pesos_de_4_bits(tmp_path):
+    from modelo import fija_rejilla, pon_rejilla
+
+    torch.manual_seed(0)
+    suelto = Comandero(d=16, cabezas=2, capas_enc=3, capas_dec=2, ffn=32)
+    m = Comandero(d=16, cabezas=2, capas_enc=3, capas_dec=2, ffn=32, comparte=True).eval()
+    assert sum(p.numel() for p in m.parameters()) < sum(p.numel() for p in suelto.parameters())
+    pon_rejilla(m, 4)
+    fija_rejilla(m)
+    sesion, tam = _sesion(adelgaza(cuantiza(a_onnx(m), min_int8=64)), tmp_path)
+    _, tam_float = _sesion(adelgaza(a_onnx(m)), tmp_path)
+    assert tam < tam_float * 0.6
+    src, prefix = torch.randint(1, 255, (1, 40)), torch.randint(0, 255, (1, 7))
+    esperado = m(src, prefix)[:, -1].detach().numpy()
+    (logits,) = sesion.run(None, {"src": src.numpy(), "prefix": prefix.numpy()})
+    # Los pesos ya estaban en la rejilla: exportarlos a INT4 no cambia nada.
+    np.testing.assert_allclose(logits, esperado, atol=2e-2)
